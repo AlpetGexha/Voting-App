@@ -29,6 +29,8 @@ class SetStatus extends Component
 
     public function setStatus()
     {
+        abort_if(auth()->guest() || ! auth()->user()->isAdmin(), 403);
+
         if ($this->status == $this->idea->status_id) {
             $this->notification()->error('Error', 'Please select a different status.');
 
